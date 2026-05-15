@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f4ee;
+  --foreground: #1d1b18;
+  --card: #fffdf9;
+  --surface: rgba(255, 251, 245, 0.86);
+  --surface-strong: rgba(255, 253, 249, 0.96);
+  --surface-soft: #f2ede4;
+  --muted: #5f584f;
+  --line: #dad2c4;
+  --accent: #7a9a87;
+  --accent-strong: #5f7d6b;
+  --accent-soft: #eef5f0;
+  --warm: #b56c47;
+  --danger-soft: #f8ebe3;
+  --button-foreground: #fffdf8;
+  --font-manrope: "Aptos", "Segoe UI", sans-serif;
+  --font-cormorant: "Baskerville Old Face", "Times New Roman", serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-manrope);
+  --font-serif-display: var(--font-cormorant);
+}
+
+:root[data-theme="dark"] {
+  --background: #18201d;
+  --foreground: #f4f1e8;
+  --card: #212a27;
+  --surface: rgba(36, 47, 43, 0.88);
+  --surface-strong: rgba(42, 54, 49, 0.96);
+  --surface-soft: #29342f;
+  --muted: #d7d0c3;
+  --line: #47564f;
+  --accent: #b2c8b8;
+  --accent-strong: #93ad9c;
+  --accent-soft: #3d524a;
+  --warm: #efb18e;
+  --danger-soft: rgba(191, 109, 69, 0.18);
+  --button-foreground: #112019;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 24%, white);
+}
+
+.font-serif-display {
+  font-family: var(--font-cormorant);
+}
+
+.fade-up {
+  animation: fade-up 0.5s ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

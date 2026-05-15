@@ -1,0 +1,92 @@
+@startuml
+title Structural Model - Main Domain Class Diagram
+skinparam monochrome true
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class ClosetStore {
+  +user: UserProfile
+  +garments: Garment[*]
+  +savedOutfits: SavedOutfit[*]
+  +interactions: InteractionRecord[*]
+}
+
+class UserProfile {
+  +id: String
+  +name: String
+  +city: String
+  +styleKeywords: String[*]
+}
+
+class Garment {
+  +id: String
+  +name: String
+  +category: Category
+  +color: String
+  +pattern: Pattern
+  +season: Season
+  +warmth: Integer
+  +imageUrl: String
+}
+
+class SavedOutfit {
+  +id: String
+  +title: String
+  +occasion: Occasion
+  +score: Integer
+  +summary: String
+}
+
+class InteractionRecord {
+  +id: String
+  +type: InteractionType
+  +createdAt: DateTime
+}
+
+class WeatherContext {
+  +city: String
+  +temperatureC: Float
+  +raining: Boolean
+  +source: WeatherSource
+}
+
+class DailyRecommendation {
+  +recommendations: SavedOutfit[*]
+  +reminders: String[*]
+}
+
+class GarmentProcessingResult {
+  +metadata: String
+  +crop: String
+  +source: String
+}
+
+class GarmentSplitResult {
+  +segments: Garment[*]
+  +source: String
+  +note: String
+}
+
+class VirtualTryOnResult {
+  +previewUrl: String
+  +score: Integer
+  +mode: String
+  +engine: String
+}
+
+ClosetStore "1" o-- "1" UserProfile
+ClosetStore "1" o-- "0..*" Garment
+ClosetStore "1" o-- "0..*" SavedOutfit
+ClosetStore "1" o-- "0..*" InteractionRecord
+
+SavedOutfit "1" -- "1..*" Garment : includes
+InteractionRecord "0..*" --> "0..1" SavedOutfit : targets
+InteractionRecord "0..*" --> "0..1" Garment : targets
+
+DailyRecommendation --> WeatherContext : uses
+DailyRecommendation --> SavedOutfit : returns
+GarmentProcessingResult --> Garment : creates/updates
+GarmentSplitResult --> Garment : extracts
+VirtualTryOnResult --> Garment : previews
+VirtualTryOnResult --> UserProfile : personalizes
+@enduml

@@ -1,0 +1,46 @@
+@startuml
+title Interaction Model - StyleMate Use Case Diagram
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+
+actor User
+actor "Open-Meteo API" as Weather
+actor "OpenAI Vision API\n(optional)" as Vision
+actor "DashScope Qwen API" as Qwen
+actor "Local OOTDiffusion Runtime\n(optional)" as OOTD
+
+rectangle "StyleMate Web-first MVP" {
+  usecase "Manage Wardrobe" as UC1
+  usecase "View Garment Detail" as UC2
+  usecase "Generate Outfit\nRecommendations" as UC3
+  usecase "Generate Daily\nRecommendations" as UC4
+  usecase "Use Chat Assistant" as UC5
+  usecase "Use Video Assistant" as UC6
+  usecase "Process Garment Photo" as UC7
+  usecase "Split Full-body Upload" as UC8
+  usecase "Run AI Try-On" as UC9
+  usecase "Resolve Weather\nContext" as UC10
+  usecase "Analyze Live Frame" as UC11
+}
+
+User --> UC1
+User --> UC2
+User --> UC3
+User --> UC4
+User --> UC5
+User --> UC6
+User --> UC7
+User --> UC8
+User --> UC9
+
+UC4 .> UC10 : <<include>>
+UC6 .> UC11 : <<include>>
+UC8 --> Qwen
+UC9 --> Qwen
+UC9 ..> OOTD : <<alternative>>
+UC10 ..> Weather
+UC11 ..> Vision
+UC7 ..> Vision
+@enduml

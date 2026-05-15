@@ -1,0 +1,26 @@
+@startuml
+title Context Model - StyleMate Web-first MVP
+left to right direction
+skinparam monochrome true
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam defaultTextAlignment center
+
+actor User
+rectangle "StyleMate Web-first MVP" as System
+
+rectangle "Browser Camera /\nMicrophone" as Device
+rectangle "Local Wardrobe Store\n(JSON data file)" as Store
+rectangle "Open-Meteo API" as Weather
+rectangle "OpenAI Vision API\n(optional)" as Vision
+rectangle "DashScope Qwen API" as Qwen
+rectangle "Local OOTDiffusion Runtime\n(optional)" as OOTD
+
+User -- System
+System -- Device
+System -- Store
+System -- Weather
+System -- Qwen
+System -- Vision
+System -- OOTD
+@enduml

@@ -1,0 +1,26 @@
+﻿
+ RUN  v4.1.4 D:/作业/衣柜/ai-closet-web
+
+ ✓ src/lib/weather.test.ts > weather resolution > returns manual weather when live weather is disabled 3ms
+ ✓ src/lib/weather.test.ts > weather resolution > falls back to baseline weather when live lookup fails 3ms
+ ✓ src/lib/client-image.test.ts > client image helpers > flags tall images as likely full-body uploads 3ms
+ ✓ src/lib/client-image.test.ts > client image helpers > creates two bounded split crops for top and bottom 2ms
+ ✓ src/lib/ai-engine.test.ts > ai-engine heuristic and fallback behavior > builds structured garment metadata from heuristic processing 4ms
+ ✓ src/lib/ai-engine.test.ts > ai-engine heuristic and fallback behavior > returns null for Qwen garment split when DASHSCOPE_API_KEY is unavailable 1ms
+ ✓ src/lib/queries.test.ts > wardrobe recommendation flows > returns structured commute recommendations 20ms
+ ✓ src/lib/queries.test.ts > wardrobe recommendation flows > returns English assistant guidance with suggestions 7ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > returns wardrobe data with the expected garment shape 22ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > rejects incomplete manual daily-engine payloads 4ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > rejects invalid garment creation payloads 2ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > rejects assistant requests without a query 1ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > returns recommendation data even when the occasion query is invalid 11ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > returns the current profile in the expected shape 4ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > rejects invalid profile updates 2ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > returns interaction state in the expected shape 2ms
+ ✓ src/app/api/routes.test.ts > API route validation and fallback behavior > returns heuristic garment split output when Qwen segmentation is unavailable 2ms
+
+ Test Files  5 passed (5)
+      Tests  17 passed (17)
+   Start at  00:42:44
+   Duration  738ms (transform 547ms, setup 0ms, import 1.38s, tests 103ms, environment 1ms)
+
